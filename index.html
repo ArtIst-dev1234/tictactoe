@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>David — Persönliche Seite</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: 'Arial', sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding:24px;
+    }
+
+    .card{
+      background: #fff;
+      width:100%;
+      max-width:760px;
+      border-radius:12px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      text-align:center;
+      color:#111;
+    }
+
+    h1{
+      font-size:2.4rem;
+      color:#222;
+      margin-bottom:8px;
+    }
+
+    .subtitle{
+      color:#555;
+      margin-bottom:18px;
+      font-size:1rem;
+    }
+
+    #random-text{
+      background:#f7f8fb;
+      padding:18px;
+      border-radius:8px;
+      color:#222;
+      font-size:1.05rem;
+      line-height:1.5;
+      min-height:64px;
+      margin-bottom:20px;
+      border:1px solid rgba(0,0,0,0.04);
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      align-items:center;
+      margin-top:6px;
+    }
+
+    .btn{
+      background:#667eea;
+      color:#fff;
+      border:none;
+      padding:12px 20px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:700;
+      box-shadow:0 8px 22px rgba(102,126,234,0.18);
+      transition:transform .12s ease, box-shadow .12s ease;
+      text-decoration:none;
+      display:inline-block;
+    }
+    .btn:hover{ transform:translateY(-3px); box-shadow:0 12px 30px rgba(102,126,234,0.22) }
+    .btn:active{ transform:translateY(-1px) scale(.99) }
+
+    .small{
+      color:#6b7280;
+      font-size:0.9rem;
+    }
+
+    footer.note{
+      margin-top:16px;
+      color:#6b7280;
+      font-size:0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <header>
+      <h1>David</h1>
+      <p class="subtitle">Kleine persönliche Seite — willkommen!</p>
+    </header>
+
+    <section id="content">
+      <div id="random-text">Lade zufälligen Text…</div>
+
+      <div class="actions">
+        <button id="play-btn" class="btn" type="button">Zum Tic‑Tac‑Toe spielen</button>
+        <a class="btn" id="open-game-newtab" href="tictactoe/game.html" target="_blank" rel="noopener">Im neuen Tab öffnen</a>
+      </div>
+
+      <footer class="note">
+        <p class="small">Tipp: Der Button öffnet das Spiel in derselben Registerkarte; der Link öffnet es in einem neuen Tab.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function(){
+      const texts = [
+        "Heute ist ein guter Tag, um etwas Neues auszuprobieren.",
+        "Kaffee + Code = Produktivität. Lass uns was bauen!",
+        "David sagt: Bleib neugierig und mach weiter.",
+        "Kleine Schritte führen zu großen Ergebnissen.",
+        "Pause machen ist auch ein Teil des Fortschritts.",
+        "Ein guter Plan ist nur der Anfang — fang an zu tun."
+      ];
+
+      function pickRandom(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const p = document.getElementById('random-text');
+        p.textContent = pickRandom(texts);
+
+        // Button: öffnet das bestehende Spiel (relative URL)
+        const playBtn = document.getElementById('play-btn');
+        playBtn.addEventListener('click', () => {
+          // Ändere die URL hier, falls dein Spiel anders heißt
+          window.location.href = 'game.html';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
